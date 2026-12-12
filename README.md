@@ -1,5 +1,8 @@
 # NOVALENTI WORLD — Interactive Music Environment
 
+**[Try the interactive browser application](https://novalenti-workbench.onrender.com/#world)** — no installation required. This browser implementation complements the repository's original software.
+
+
 **Private application · Public engineering case study**  
 **Project creator:** Valentino Herrera (NOVALENTI)
 
