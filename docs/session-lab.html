@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>NOVALENTI WORLD | Session control lab</title>
+<style>
+:root{color-scheme:dark;font:16px system-ui;background:#10111a;color:#eee}body{max-width:900px;margin:50px auto;padding:0 20px}section{border:1px solid #43445d;border-radius:14px;padding:20px;margin:16px 0;background:#191b29}button,input,select{font:inherit;padding:10px;border-radius:8px;background:#24273b;color:white;border:1px solid #676b94}button{cursor:pointer}button:disabled{opacity:.45}label{display:block;margin:12px 0}progress{width:100%;accent-color:#9b94ff}small{color:#bfc1d7}h1{font-size:2.4rem}li{margin:8px 0}</style>
+<h1>Session Control Lab</h1><p>Explore local room capacity, audience voting and lifecycle rules for an interactive music environment.</p>
+<section><h2>Room orchestration</h2><label>Room <select id="room"><option>Club</option><option>Garden</option><option>Studio</option></select></label><label>Capacity <input id="capacity" type="number" min="1" max="100" value="20"></label><button id="open">Open session</button> <button id="join">Join guest</button> <button id="leave">Leave guest</button> <button id="close">Close session</button><p id="state" aria-live="polite"></p><progress id="load" value="0" max="20"></progress></section>
+<section><h2>Audience poll</h2><p>Choose the next room for a joined guest. One vote per guest.</p><label>Guest <select id="guest"></select></label><label>Vote <select id="choice"><option>Club</option><option>Garden</option><option>Studio</option></select></label><button id="vote">Submit vote</button><p id="poll" aria-live="polite"></p></section>
+<section><h2>Session events</h2><ol id="events"></ol></section><small>Independent browser-local engineering lab. No authentication, networking, private source, or production audience data.</small>
+<script>
+const $=id=>document.getElementById(id); let active=false, room="", cap=20, next=1;const guests=new Set(), votes=new Map();
+function event(message){const li=document.createElement("li");li.textContent=new Date().toLocaleTimeString()+" — "+message;$("events").prepend(li);if($("events").children.length>20)$("events").lastChild.remove();}
+function render(){const selected=$("guest").value;$("guest").replaceChildren();for(const id of guests){const o=document.createElement("option");o.value=id;o.textContent="Guest "+id;$("guest").append(o);}if(guests.has(Number(selected)))$("guest").value=selected;$("state").textContent=(active?room+" open":"Session closed")+" · "+guests.size+"/"+cap+" guests";$("load").max=cap;$("load").value=guests.size;$("open").disabled=active;$("join").disabled=!active||guests.size>=cap;$("leave").disabled=!active||!guests.size;$("close").disabled=!active;$("vote").disabled=!active||!guests.size;$("room").disabled=active;$("capacity").disabled=active;const counts={Club:0,Garden:0,Studio:0};for(const vote of votes.values())counts[vote]++;$("poll").textContent=Object.entries(counts).map(([k,v])=>k+": "+v).join(" · ");}
+$("open").onclick=()=>{const n=Number($("capacity").value);if(!Number.isInteger(n)||n<1||n>100){event("Capacity must be 1–100.");return;}cap=n;room=$("room").value;active=true;event(room+" opened");render();};
+$("join").onclick=()=>{if(active&&guests.size<cap){guests.add(next);event("Guest "+next+" joined");next++;render();}};
+$("leave").onclick=()=>{const id=Number($("guest").value);if(guests.delete(id)){votes.delete(id);event("Guest "+id+" left");render();}};
+$("vote").onclick=()=>{const id=Number($("guest").value);if(active&&guests.has(id)&&!votes.has(id)){votes.set(id,$("choice").value);event("Guest "+id+" voted");render();}else event("Guest already voted or is not present.");};
+$("close").onclick=()=>{active=false;guests.clear();votes.clear();event(room+" closed");render();};render();
+</script></html>
