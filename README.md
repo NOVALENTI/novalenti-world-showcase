@@ -3,7 +3,7 @@
 **Private application · Public engineering case study**  
 **Project creator:** Valentino Herrera (NOVALENTI)
 
-NOVALENTI WORLD is a prototype of an interactive music environment: a navigable 3D city acts as a hub for audiovisual spaces, community sessions, and a broadcaster-facing control surface. This repository describes the project without exposing its private application source, business logic, infrastructure, or credentials.
+NOVALENTI WORLD is an interactive music environment in development: a navigable 3D city acts as a hub for audiovisual spaces, community sessions, and a broadcaster-facing control surface. This repository describes the project without exposing its private application source, business logic, infrastructure, or credentials.
 
 > **Development status (October 2026):** prototype, **not** a public game, subscription service, production deployment, or finished commercial product.
 
@@ -23,6 +23,10 @@ NOVALENTI WORLD is a prototype of an interactive music environment: a navigable 
 ## Technical areas demonstrated
 
 TypeScript · React · Vite · Three.js · Node.js · server session design · testing · streaming interface planning · real-time UI prototypes
+
+## Interactive session control lab
+
+Open [session-lab.html](docs/session-lab.html) locally in a browser (download the file or clone this repository). The standalone interface implements bounded room capacity, join/leave lifecycle, one vote per present guest and a timestamped event log. All state is local to the browser; it is not connected to the private application or a production audience.
 
 ## Case study
 
