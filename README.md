@@ -1,44 +1,30 @@
-# NOVALENTI WORLD — Interactive Music Environment
+# NOVALENTI WORLD
 
-**[Try the interactive browser application](https://novalenti-workbench.onrender.com/#world)** — no installation required. This browser implementation complements the repository's original software.
+A virtual venue where music, live streaming and an audience share one space. Visitors walk through a 3D city to reach different rooms, and the host runs the night from a control surface.
 
+[![Session console with guests on the floor and a vote in progress](https://raw.githubusercontent.com/NOVALENTI/NOVALENTI/main/workbench/img/world.png)](https://novalenti-workbench.onrender.com/#world)
 
-**Private application · Public engineering case study**  
-**Project creator:** Valentino Herrera (NOVALENTI)
+**[Run a session in your browser](https://novalenti-workbench.onrender.com/#world).** Open the doors, manage the line, hold a vote and move the crowd. It is a public piece of the project with a simulated crowd.
 
-NOVALENTI WORLD is an interactive music environment in development: a navigable 3D city acts as a hub for audiovisual spaces, community sessions, and a broadcaster-facing control surface. This repository describes the project without exposing its private application source, business logic, infrastructure, or credentials.
+The full project is a private prototype. It isn’t a public game or a finished product, and this repository describes it without publishing its source.
 
-> **Development status (October 2026):** prototype, **not** a public game, subscription service, production deployment, or finished commercial product.
+## What the private prototype does
 
-## Implemented in the private development branch
+- **City:** a Three.js city with travel between areas
+- **Club:** a rehearsal room that plays local audio with visuals that react to it. Audio isn’t uploaded.
+- **Community:** guest sessions, room choice and basic voting on a local development server
+- **Host controls:** stage preview, room control and polls for streaming
 
-- **3D city hub:** a Three.js city renderer, camera, scene lighting, and navigation between destination areas.
-- **Club rehearsal route:** a standalone soundcheck environment with local audio import/playback and audio-reactive visual effects. Audio is not uploaded by the prototype.
-- **Community interface:** guest sessions, room selection, and basic voting with server-side state for local development.
-- **Broadcaster controls:** stage preview and owner-controlled room/poll interfaces designed for streaming workflows.
-- **Experimental modules:** independently testable offline garden timing rules, remix-permission checks, and an avatar-animation research route.
+**Still ahead:** a secure public launch, a production database, Twitch sign-in, large crowds, payments and finished avatars.
 
-### Not yet delivered
+Built with TypeScript, React, Vite, Three.js and Node.js.
 
-- Verified secure public launch, production database and monitoring, fully built worlds for all rooms, Twitch identity verification, large-scale multiplayer, payments, NFTs, monetization, or finished avatars.
-- Rehearsal interfaces and offline tests are **not** evidence of a production-ready release.
+## Read more
 
-## Technical areas demonstrated
+- [Engineering case study](docs/CASE_STUDY.md)
+- [Working together and licensing](COMMERCIAL_ACCESS.md)
+- [Original session lab](docs/session-lab.html), a single file you can download and open
 
-TypeScript · React · Vite · Three.js · Node.js · server session design · testing · streaming interface planning · real-time UI prototypes
+## Rights
 
-## Interactive session control lab
-
-Open [session-lab.html](docs/session-lab.html) locally in a browser (download the file or clone this repository). The standalone interface implements bounded room capacity, join/leave lifecycle, one vote per present guest and a timestamped event log. All state is local to the browser; it is not connected to the private application or a production audience.
-
-## Case study
-
-See **[System design and project boundaries](docs/CASE_STUDY.md)** for the development approach, separation of user/public surfaces, known risks, and the responsible release plan.
-
-## Code and commercial licensing
-
-The complete NOVALENTI WORLD source remains in a **private repository**. This repository provides non-confidential descriptions and a separately authored, static presentation page, not the proprietary app.
-
-Copyright © 2026 Valentino Herrera. All rights reserved. No commercial use, redistribution of original materials, or derivative commercial implementations are authorized by this showcase without a separate written agreement. GitHub's platform terms and applicable law still apply. For licensing or commissioning discussions: **valentinoherreraofficial@gmail.com**.
-
-This notice is not a payment contract and does not make anyone owe a fee for merely viewing the repository.
+© 2026 Valentino Herrera. All rights reserved. This repository doesn’t license the private application. See [RIGHTS.md](RIGHTS.md), or email [valentinoherreraofficial@gmail.com](mailto:valentinoherreraofficial@gmail.com).
